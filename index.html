@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GDIC Logistics | Fast & Reliable Shipping</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-red-700 text-white p-5 flex justify-between items-center fixed w-full z-50 shadow-md">
+    <h1 class="text-3xl font-bold">GDIC Logistics</h1>
+    <div class="space-x-6 text-base">
+      <a href="#" class="hover:underline">Home</a>
+      <a href="#services" class="hover:underline">Services</a>
+      <a href="#tracking" class="hover:underline">Track Shipment</a>
+      <a onclick="showCargoProcess()" class="hover:underline cursor-pointer">Cargo Process</a>
+      <button onclick="showLoginModal()" class="hover:underline">Login</button>
+      <button onclick="showRegisterModal()" class="bg-white text-red-700 px-5 py-2 rounded-xl font-medium hover:scale-105 transition">Register</button>
+      <a href="#contact" class="hover:underline">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-28 pb-36 text-center bg-gradient-to-r from-red-600 to-red-700 text-white">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-5xl font-bold mb-6">Fast & Reliable Logistics</h2>
+      <p class="text-xl mb-10">Ship anywhere in the world with GDIC</p>
+      <a href="#tracking" class="inline-block bg-white text-red-700 px-10 py-5 rounded-2xl font-bold text-lg hover:scale-105 transition">
+        Track Your Shipment
+      </a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <h3 class="text-4xl font-bold text-center mb-12">Our Services</h3>
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
+        <div class="bg-white p-8 rounded-3xl shadow-lg hover:-translate-y-2 transition text-center">✈️<br><strong>Air Freight</strong><br>Fast international delivery</div>
+        <div class="bg-white p-8 rounded-3xl shadow-lg hover:-translate-y-2 transition text-center">🚢<br><strong>Sea Freight</strong><br>Affordable large cargo</div>
+        <div class="bg-white p-8 rounded-3xl shadow-lg hover:-translate-y-2 transition text-center">🚚<br><strong>Door Delivery</strong><br>Delivered to your doorstep</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tracking -->
+  <section id="tracking" class="bg-gray-100 py-20 px-6">
+    <div class="max-w-xl mx-auto text-center">
+      <h3 class="text-4xl font-bold mb-8">Track Your Shipment</h3>
+      <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+        <input id="trackingInput" type="text" placeholder="Enter Tracking ID" 
+               class="flex-1 p-4 border rounded-2xl focus:outline-none focus:ring-2 focus:ring-red-600 text-lg">
+        <button onclick="trackPackage()" 
+                class="bg-red-700 text-white px-10 py-4 rounded-2xl font-bold hover:bg-red-800 transition">
+          Track Now
+        </button>
+      </div>
+      <div id="trackingResult" class="hidden mt-6 text-green-600 font-medium"></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 px-6 text-center bg-white">
+    <h3 class="text-4xl font-bold mb-6">Contact Us</h3>
+    <p class="mb-2">support@gdiclogistics.com</p>
+    <p class="mb-2">+234 000 000 0000</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-red-700 text-white py-8 text-center">
+    <p>© <span id="year"></span> GDIC Logistics. All rights reserved.</p>
+  </footer>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100]">
+    <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4">
+      <h3 class="text-3xl font-bold mb-6 text-center">Create Account</h3>
+      <form id="registerForm" action="https://formspree.io/f/xwvwqjdz" method="POST">
+        <input type="text" name="full_name" placeholder="Full Name" required class="w-full p-4 border rounded-2xl mb-4">
+        <input type="email" name="email" placeholder="Email Address" required class="w-full p-4 border rounded-2xl mb-4">
+        <input type="tel" name="phone" placeholder="Phone Number" required class="w-full p-4 border rounded-2xl mb-4">
+        <input type="password" name="password" placeholder="Password" required class="w-full p-4 border rounded-2xl mb-6">
+        <input type="hidden" name="user_id" id="hiddenUserId">
+        <button type="submit" onclick="return generateUserId()" 
+                class="w-full bg-red-700 text-white py-4 rounded-2xl font-bold">Register Now</button>
+      </form>
+      <button onclick="hideRegisterModal()" class="mt-4 w-full text-gray-500">Close</button>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100]">
+    <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4">
+      <h3 class="text-3xl font-bold mb-6 text-center">Login</h3>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <input type="email" id="loginEmail" placeholder="Email Address" required class="w-full p-4 border rounded-2xl mb-4">
+        <input type="password" id="loginPassword" placeholder="Password" required class="w-full p-4 border rounded-2xl mb-6">
+        <button type="submit" class="w-full bg-red-700 text-white py-4 rounded-2xl font-bold">Login</button>
+      </form>
+      <button onclick="hideLoginModal()" class="mt-4 w-full text-gray-500">Close</button>
+    </div>
+  </div>
+
+  <!-- Cargo Process Modal -->
+  <div id="cargoModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100]">
+    <div class="bg-white rounded-3xl p-8 max-w-lg w-full mx-4 max-h-[90vh] overflow-auto">
+      <h3 class="text-3xl font-bold mb-6 text-center">Cargo Transportation Process</h3>
+      <ol class="space-y-6 text-left list-decimal pl-6">
+        <li class="font-medium">Submit your shipment details and documents</li>
+        <li class="font-medium">We review and provide a quote</li>
+        <li class="font-medium">Make payment and prepare your cargo</li>
+        <li class="font-medium">Pickup or drop-off at our facility</li>
+        <li class="font-medium">Processing and necessary clearances</li>
+        <li class="font-medium">Transportation begins</li>
+        <li class="font-medium">Real-time tracking available</li>
+        <li class="font-medium">Delivery to final destination</li>
+      </ol>
+      <button onclick="hideCargoModal()" class="mt-8 w-full bg-red-700 text-white py-4 rounded-2xl font-bold">Close</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        if (link.getAttribute('href') !== '#') {
+          e.preventDefault();
+          document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    function trackPackage() {
+      const input = document.getElementById("trackingInput").value.trim();
+      const result = document.getElementById("trackingResult");
+
+      if (!input) {
+        alert("Please enter a tracking ID");
+        return;
+      }
+
+      result.classList.remove("hidden");
+      result.innerHTML = `✅ Redirecting to tracking page for <strong>${input}</strong>...`;
+
+      setTimeout(() => {
+        window.location.href = `https://aramexx-com.github.io/Trackingg/?trackingID=${encodeURIComponent(input)}`;
+      }, 800);
+    }
+
+    // Modal controls
+    function showRegisterModal() { document.getElementById("registerModal").classList.remove("hidden"); }
+    function hideRegisterModal() { document.getElementById("registerModal").classList.add("hidden"); }
+
+    function showLoginModal() { document.getElementById("loginModal").classList.remove("hidden"); }
+    function hideLoginModal() { document.getElementById("loginModal").classList.add("hidden"); }
+
+    function showCargoProcess() { document.getElementById("cargoModal").classList.remove("hidden"); }
+    function hideCargoModal() { document.getElementById("cargoModal").classList.add("hidden"); }
+
+    // Generate User ID (GDIC001 to GDIC100)
+    function generateUserId() {
+      let users = JSON.parse(localStorage.getItem("gdicUsers")) || [];
+      
+      if (users.length >= 100) {
+        alert("Registration limit reached (Maximum 100 users).");
+        return false;
+      }
+
+      const userId = `GDIC${String(users.length + 1).padStart(3, '0')}`;
+      document.getElementById("hiddenUserId").value = userId;
+
+      // Save to localStorage for login
+      users.push({
+        userId: userId,
+        email: document.querySelector('input[name="email"]').value,
+        password: document.querySelector('input[name="password"]').value
+      });
+      localStorage.setItem("gdicUsers", JSON.stringify(users));
+
+      return true;
+    }
+
+    // Login function
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      const users = JSON.parse(localStorage.getItem("gdicUsers")) || [];
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (user) {
+        alert(`Login successful!\nWelcome back!\nYour User ID: ${user.userId}`);
+        hideLoginModal();
+        document.getElementById("loginForm").reset();
+      } else {
+        alert("Invalid email or password.");
+      }
+    }
+
+    // Enter key support for tracking
+    document.getElementById("trackingInput").addEventListener("keypress", e => {
+      if (e.key === "Enter") trackPackage();
+    });
+  </script>
+</body>
+</html>
